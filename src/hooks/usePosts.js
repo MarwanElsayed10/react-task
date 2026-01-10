@@ -9,7 +9,7 @@ const usePosts = () => {
   useEffect(() => {
     fetchPosts();
   }, []);
-
+// handles fetching data from api
   const fetchPosts = async () => {
     setIsLoading(true);
     setError(null);
@@ -22,7 +22,7 @@ const usePosts = () => {
       setIsLoading(false);
     }
   };
-
+// handles adding new post and add it to the list of posts
   const addPost = (newPost) => {
     const postWithFullData = {
       ...newPost,

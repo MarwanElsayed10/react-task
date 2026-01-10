@@ -1,3 +1,4 @@
+// list of authors
 export const AUTHORS = [
   { id: 1, name: "Leanne Graham" },
   { id: 2, name: "Ervin Howell" },
@@ -10,5 +11,5 @@ export const AUTHORS = [
   { id: 9, name: "Glenna Reichert" },
   { id: 10, name: "Clementina DuBuque" },
 ];
-
+// number of posts shown in a single page
 export const POSTS_PER_PAGE = 10;

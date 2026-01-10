@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AUTHORS, POSTS_PER_PAGE } from "../../utils/constants";
-import { ScrollText, Search } from "lucide-react";
+// loader import
 import Loader from "../common/loader";
+// lucide-react icons import
+import { ScrollText, Search } from "lucide-react";
 
 const PostList = ({ posts, isLoading }) => {
   const navigate = useNavigate();
@@ -10,17 +12,17 @@ const PostList = ({ posts, isLoading }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedAuthor, setSelectedAuthor] = useState('All');
   const [currentPage, setCurrentPage] = useState(1);
-
+// handle typing in search field
   const handleSearchChange = (e) => {
     setSearchTerm(e.target.value);
     setCurrentPage(1);
   };
-
+// handles changing author
   const handleAuthorChange = (e) => {
     setSelectedAuthor(e.target.value);
     setCurrentPage(1);
   };
-
+// handles filtering posts for search and show matching post
   const filteredPosts = posts.filter(post => {
     const matchesSearch =
       post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -35,14 +37,14 @@ const PostList = ({ posts, isLoading }) => {
   const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE);
   const startIndex = (currentPage - 1) * POSTS_PER_PAGE;
   const displayedPosts = filteredPosts.slice(startIndex, startIndex + POSTS_PER_PAGE);
-
+// handles clicking on a different number of page
   const handlePageChange = (page) => {
     if (page >= 1 && page <= totalPages) {
       setCurrentPage(page);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
-
+// handles rendering the page after clicking on page number
   const renderPagination = () => {
     const pages = [];
     const maxVisiblePages = 5;
@@ -58,6 +60,7 @@ const PostList = ({ posts, isLoading }) => {
     }
 
     return (
+      // number of total pages shown
       <div className="flex justify-center gap-1 mt-4 py-4 border-t border-gray-200 rounded-b-2xl bg-white">
         <button onClick={() => handlePageChange(1)} disabled={currentPage === 1} className="px-3 py-1 rounded-4xl border-gray-200 border">«</button>
         <button onClick={() => handlePageChange(currentPage - 1)} disabled={currentPage === 1} className="px-3 py-1 rounded-4xl border-gray-200 border">‹</button>
@@ -126,7 +129,7 @@ const PostList = ({ posts, isLoading }) => {
             </select>
           </div>
         </div>
-
+              {/* posts shown */}
         {isLoading ? (
           <Loader />
         ) : (
@@ -142,13 +145,13 @@ const PostList = ({ posts, isLoading }) => {
                 </button>
               ))}
             </div>
-
+          {/* handles if post wasn't found */}
             {filteredPosts.length === 0 && (
               <div className="text-center py-16 text-gray-500">
                 No posts found<br /> try again! <br /> Hint: try using VPN
               </div>
             )}
-
+            {/* handles pagination */}
             {filteredPosts.length > 0 && renderPagination()}
           </>
         )}

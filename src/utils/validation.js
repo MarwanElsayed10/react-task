@@ -1,4 +1,5 @@
 const validation = {
+  // checking validation of each field
   validateField(name, value) {
     switch (name) {
       case "title":
@@ -11,7 +12,7 @@ const validation = {
         return "";
     }
   },
-
+  // throwing errors
   validateForm(formData) {
     const errors = {};
     Object.keys(formData).forEach((key) => {
